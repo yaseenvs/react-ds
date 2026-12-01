@@ -1,0 +1,113 @@
+.trend-page {
+  --accent: #e50914;
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: #a3a3a3;
+  min-height: 100vh;
+  display: flex;
+  background: #000;
+  color: #fff;
+  font-family: "Raleway", "Segoe UI", sans-serif;
+}
+
+.trend-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 72px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: #050505;
+  border-right: 1px solid var(--border);
+}
+
+.trend-logo { position: absolute; top: 20px; cursor: pointer; }
+.trend-logo img { height: 42px; width: auto; }
+
+.trend-nav-btn {
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.trend-nav-btn img { width: 24px; height: 24px; opacity: 0.7; display: block; }
+.trend-nav-btn:hover { transform: scale(1.1); }
+.trend-nav-btn:hover img, .trend-nav-btn.active img { opacity: 1; }
+.trend-nav-btn.active { border-left-color: var(--accent); }
+
+.trend-main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 40px 60px;
+  background: radial-gradient(circle at top, rgba(229, 9, 20, 0.14), transparent 55%);
+}
+
+.trend-header { margin-bottom: 32px; }
+.trend-header h1 { margin: 10px 0 8px; font-size: 2rem; }
+.trend-header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.trend-badge {
+  display: inline-block;
+  background: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.trend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.trend-card-slot { position: relative; }
+
+.trend-rank {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--border);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.trend-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #111;
+}
+
+@media (max-width: 640px) {
+  .trend-page { flex-direction: column; }
+  .trend-sidebar {
+    width: 100%;
+    height: 58px;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 6px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .trend-logo { position: static; }
+  .trend-logo img { height: 30px; }
+  .trend-nav-btn { border-left: none; border-bottom: 3px solid transparent; padding: 8px; }
+  .trend-nav-btn.active { border-bottom-color: var(--accent); }
+  .trend-main { padding: 24px 16px 40px; }
+}

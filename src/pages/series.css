@@ -1,0 +1,102 @@
+.page-shell {
+  --accent: #e50914;
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: #a3a3a3;
+  min-height: 100vh;
+  display: flex;
+  background: #000;
+  color: #fff;
+  font-family: "Raleway", "Segoe UI", sans-serif;
+}
+
+.page-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 72px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  background: #050505;
+  border-right: 1px solid var(--border);
+}
+
+.page-logo { position: absolute; top: 20px; cursor: pointer; }
+.page-logo img { height: 42px; width: auto; }
+
+.page-nav-btn {
+  background: none;
+  border: none;
+  border-left: 3px solid transparent;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.page-nav-btn img { width: 24px; height: 24px; opacity: 0.7; display: block; }
+.page-nav-btn:hover { transform: scale(1.1); }
+.page-nav-btn:hover img, .page-nav-btn.active img { opacity: 1; }
+.page-nav-btn.active { border-left-color: var(--accent); }
+
+.page-main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 40px 60px;
+  background: radial-gradient(circle at top, rgba(229, 9, 20, 0.12), transparent 55%);
+}
+
+.page-header { margin-bottom: 32px; }
+.page-header h1 { margin: 0 0 8px; font-size: 2rem; }
+.page-header p { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
+
+.genre-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.genre-chip {
+  background: #141414;
+  color: #fff;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.genre-chip:hover, .genre-chip.active { background: var(--accent); border-color: var(--accent); }
+
+.page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.page-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #111;
+}
+
+@media (max-width: 640px) {
+  .page-shell { flex-direction: column; }
+  .page-sidebar {
+    width: 100%;
+    height: 58px;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 6px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .page-logo { position: static; }
+  .page-logo img { height: 30px; }
+  .page-nav-btn { border-left: none; border-bottom: 3px solid transparent; padding: 8px; }
+  .page-nav-btn.active { border-bottom-color: var(--accent); }
+  .page-main { padding: 24px 16px 40px; }
+}
